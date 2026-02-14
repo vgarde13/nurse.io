@@ -1,0 +1,5660 @@
+<!DOCTYPE html>
+
+
+
+<html lang="en">
+
+
+
+<head>
+
+
+
+    <meta charset="UTF-8">
+
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+    <title>Nurse Dashboard - Portal</title>
+
+
+
+    <link rel="stylesheet" href="asset/css/admin-export-styles.css">
+
+
+
+    <!-- Mobile Schedule Responsive CSS -->
+
+
+
+    <style>
+
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+
+        :root {
+            --primary-color: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-color: #64748b;
+            --success-color: #10b981;
+            --success-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            --danger-color: #ef4444;
+            --danger-gradient: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            --warning-color: #f59e0b;
+            --warning-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            --gold-color: #fbbf24;
+            --gold-gradient: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            --purple-gradient: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+            --blue-gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --sidebar-bg: #ffffff;
+            --sidebar-hover: #f1f5f9;
+            --sidebar-active: linear-gradient(90deg, #eef2ff 0%, #f0f4ff 100%);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+
+
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+
+
+        .dashboard-layout {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+
+
+        .sidebar {
+            width: 200px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 50%, #e0f2fe 100%);
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #e2e8f0;
+            overflow-y: auto;
+            box-shadow: var(--shadow-sm);
+        }
+
+
+
+        .sidebar-header {
+            padding: 0.875rem 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            position: relative;
+        }
+
+
+
+        .sidebar-close {
+            display: none;
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 1.75rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            transition: all 0.2s;
+            padding: 0;
+            line-height: 1;
+            z-index: 1;
+        }
+
+
+
+        .sidebar-close:hover {
+            background-color: var(--sidebar-hover);
+            color: var(--text-primary);
+        }
+
+
+
+        .logo {
+            font-size: 1.25rem;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--sidebar-hover);
+            border-radius: 6px;
+        }
+
+
+
+        .sidebar-title {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+            letter-spacing: -0.01em;
+        }
+
+
+
+        .user-profile {
+            padding: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+        }
+
+
+
+        .user-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--sidebar-hover);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9375rem;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+
+
+        .user-info {
+            flex: 1;
+        }
+
+
+
+        .user-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            text-decoration: underline;
+            margin-bottom: 0.125rem;
+            font-size: 0.8125rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+
+
+        .user-name:hover {
+            color: var(--primary-color);
+        }
+
+
+
+        .user-role {
+            font-size: 0.6875rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 0.5rem 0.375rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.125rem;
+        }
+
+
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 0.75rem;
+            text-decoration: none;
+            color: var(--text-secondary);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            border-left: 3px solid transparent;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.8125rem;
+            border: 1px solid transparent;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+
+
+        .sidebar-item::before {
+            content: '';
+            position: absolute;
+            left: -3px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+            border-radius: 0 3px 3px 0;
+            opacity: 0;
+            transition: opacity 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 0 8px rgba(59, 130, 246, 0);
+        }
+
+
+
+        .sidebar-item:hover {
+            background-color: var(--sidebar-hover);
+            color: var(--text-primary);
+            transform: translateX(3px);
+            border-left-color: #3b82f6;
+            border-color: rgba(59, 130, 246, 0.2);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15), 0 0 0 1px rgba(59, 130, 246, 0.1);
+        }
+
+
+
+        .sidebar-item:hover::before {
+            opacity: 1;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.6);
+        }
+
+
+
+        .sidebar-item.active {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
+            color: var(--primary-color);
+            border-left-color: #3b82f6;
+            border-color: rgba(59, 130, 246, 0.3);
+            font-weight: 600;
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.2), 0 0 0 1px rgba(59, 130, 246, 0.15);
+            transform: translateX(3px);
+        }
+
+
+
+        .sidebar-item.active::before {
+            opacity: 1;
+            box-shadow: 0 0 16px rgba(59, 130, 246, 0.8);
+        }
+
+
+
+        .sidebar-icon {
+            font-size: 1.125rem;
+            width: 20px;
+            text-align: center;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+
+        .sidebar-text {
+            flex: 1;
+            font-size: 0.875rem;
+            line-height: 1.4;
+        }
+
+
+
+        .sidebar-badge {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.125rem 0.5rem;
+            border-radius: 12px;
+        }
+
+
+
+        .sidebar-footer {
+            padding: 0.5rem;
+            border-top: 1px solid var(--border-color);
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            margin-top: auto;
+        }
+
+
+
+        .sidebar-footer .sidebar-item {
+            color: var(--text-secondary);
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.05) 0%, rgba(220, 38, 38, 0.02) 100%);
+            border-color: rgba(220, 38, 38, 0.2);
+            box-shadow: 0 1px 3px rgba(220, 38, 38, 0.1);
+        }
+
+
+
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            background-color: var(--bg-color);
+            padding: 1rem 1.25rem;
+            position: relative;
+        }
+
+
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+
+
+        .sidebar-overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+
+
+        .mobile-menu-toggle {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: black;
+            padding: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+
+
+        .mobile-menu-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+
+
+        .mobile-menu-toggle ion-icon {
+            font-size: 1.5rem;
+            color: black;
+        }
+
+
+
+        .dashboard-layout .mobile-menu-toggle {
+            color: black !important;
+        }
+
+
+
+        .dashboard-layout .mobile-menu-toggle ion-icon {
+            color: black !important;
+        }
+
+
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+
+
+        .content-section.active {
+            display: block;
+        }
+
+
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+
+
+        .dashboard-header h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+
+
+        .subsection-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding: 1.25rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+        }
+
+
+
+        .subsection-header h2 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+
+
+        #pending-section .subsection-header h2 {
+            color: white;
+        }
+
+
+
+        .subsection-header p {
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0.25rem 0 0 0;
+            font-size: 0.8125rem;
+        }
+
+
+
+        .appointment-tabs,
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+
+
+        .appointment-tab,
+        .filter-tab {
+            background: none;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-bottom: 2px solid transparent;
+            color: #666;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+
+
+        .filter-tab {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+
+
+        .appointment-tab:hover,
+        .filter-tab:hover {
+            color: var(--primary-color);
+        }
+
+
+
+        .appointment-tab.active,
+        .filter-tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+            font-weight: 600;
+        }
+
+
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 8px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+
+
+        .data-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.875rem;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+
+
+        .data-table tbody {
+            min-height: 50vh;
+        }
+
+
+
+        .data-table tbody:empty::after {
+            content: '';
+            display: block;
+            min-height: 50vh;
+        }
+
+
+
+        .data-table tbody tr {
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+
+
+        .data-table tbody tr:hover {
+            background: linear-gradient(90deg, #f0f4ff 0%, #f8fafc 100%);
+            transform: scale(1.01);
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.1);
+        }
+
+
+
+        .btn {
+            padding: 0.5rem 1.125rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.375rem;
+            letter-spacing: 0.01em;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+        }
+
+
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+
+
+        @media (max-width: 768px) {
+
+
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+
+
+            .main-content {
+                padding-top: 4.25rem;
+            }
+
+
+
+            .appointment-tabs,
+            .filter-tabs {
+                overflow-x: auto;
+                overflow-y: hidden;
+                -webkit-overflow-scrolling: touch;
+                gap: 0.25rem;
+                padding-bottom: 0.25rem;
+            }
+
+
+
+            .appointment-tabs::-webkit-scrollbar,
+            .filter-tabs::-webkit-scrollbar {
+                height: 0;
+            }
+
+
+
+            .appointment-tab,
+            .filter-tab {
+                flex: 0 0 auto;
+                padding: 0.6rem 1rem;
+                font-size: 0.85rem;
+            }
+
+
+
+            #appointmentDayToggle,
+            #appointmentWeekToggle {
+                padding: 0.45rem 0.75rem !important;
+                font-size: 0.8rem !important;
+                border-radius: 10px !important;
+            }
+
+
+
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: -260px;
+                height: 100vh;
+                width: 260px;
+                z-index: 999;
+                transition: left 0.3s ease;
+            }
+
+
+
+            .sidebar.active {
+                left: 0;
+            }
+
+
+
+            .sidebar-close {
+                display: inline-flex;
+            }
+
+
+
+            .time-slot {
+
+
+
+                flex-direction: column !important;
+
+
+
+            }
+
+
+
+            .time-label {
+
+
+
+                display: none !important;
+
+
+
+            }
+
+
+
+            .mobile-time-label {
+
+
+
+                display: block !important;
+
+
+
+            }
+
+
+
+            .appointment-details {
+
+
+
+                flex-direction: column !important;
+
+
+
+                gap: 0.5rem !important;
+
+
+
+            }
+
+
+
+            .appointment-actions {
+
+
+
+                flex-wrap: wrap !important;
+
+
+
+            }
+
+
+
+            .btn-sm {
+
+
+
+                font-size: 0.75rem !important;
+
+
+
+                padding: 0.4rem 0.8rem !important;
+
+
+
+            }
+
+
+
+            .timeline-header {
+
+
+
+                flex-direction: column !important;
+
+
+
+                align-items: flex-start !important;
+
+
+
+                gap: 1rem !important;
+
+
+
+            }
+
+
+
+            .timeline-header > div:last-child {
+
+
+
+                width: 100% !important;
+
+
+
+                justify-content: center !important;
+
+
+
+            }
+
+
+
+            .sidebar.active .sidebar-footer {
+                position: relative !important;
+                bottom: auto !important;
+                margin-top: auto !important;
+                padding: 1.5rem 0.5rem 4rem 0.5rem !important;
+                border-top: 1px solid var(--border-color) !important;
+                background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%) !important;
+                flex-shrink: 0 !important;
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                z-index: 1000 !important;
+                padding-bottom: calc(env(safe-area-inset-bottom, 4rem) + 2rem) !important;
+                min-height: 120px !important;
+            }
+
+
+
+            .sidebar .sidebar-footer {
+                position: relative !important;
+                bottom: auto !important;
+                margin-top: auto !important;
+                padding: 1.5rem 0.5rem 4rem 0.5rem !important;
+                border-top: 1px solid var(--border-color) !important;
+                background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%) !important;
+                flex-shrink: 0 !important;
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                z-index: 1000 !important;
+                padding-bottom: calc(env(safe-area-inset-bottom, 4rem) + 2rem) !important;
+                min-height: 120px !important;
+            }
+
+
+
+            .sidebar.active .sidebar-footer .sidebar-item {
+                display: flex !important;
+                align-items: center !important;
+                padding: 0.75rem 1rem !important;
+                margin-bottom: 0.25rem !important;
+                color: #dc2626 !important;
+                background: rgba(220, 38, 38, 0.1) !important;
+                border-radius: 8px !important;
+                transition: all 0.3s ease !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                position: relative !important;
+                z-index: 1001 !important;
+            }
+
+
+
+            .sidebar .sidebar-footer .sidebar-item {
+                display: flex !important;
+                align-items: center !important;
+                padding: 0.75rem 1rem !important;
+                margin-bottom: 0.25rem !important;
+                color: #dc2626 !important;
+                background: rgba(220, 38, 38, 0.1) !important;
+                border-radius: 8px !important;
+                transition: all 0.3s ease !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                position: relative !important;
+                z-index: 1001 !important;
+            }
+
+
+
+            .sidebar.active .sidebar-footer .sidebar-item:hover {
+                background: rgba(220, 38, 38, 0.2) !important;
+                transform: translateY(-1px) !important;
+            }
+
+
+
+            .sidebar .sidebar-footer .sidebar-item:hover {
+                background: rgba(220, 38, 38, 0.2) !important;
+                transform: translateY(-1px) !important;
+            }
+
+
+
+            .sidebar.active .sidebar-footer .sidebar-item .sidebar-icon {
+                color: #dc2626 !important;
+                font-size: 1.25rem !important;
+            }
+
+
+
+            .sidebar .sidebar-footer .sidebar-item .sidebar-icon {
+                color: #dc2626 !important;
+                font-size: 1.25rem !important;
+            }
+
+
+
+            .sidebar.active .sidebar-footer .sidebar-item .sidebar-text {
+                color: #dc2626 !important;
+                font-weight: 500 !important;
+            }
+
+
+
+            .sidebar .sidebar-footer .sidebar-item .sidebar-text {
+                color: #dc2626 !important;
+                font-weight: 500 !important;
+            }
+
+
+
+            .sidebar {
+                display: flex !important;
+                flex-direction: column !important;
+                height: 100vh !important;
+            }
+
+
+
+            .sidebar.active {
+                display: flex !important;
+                flex-direction: column !important;
+                height: 100vh !important;
+            }
+
+
+
+            .sidebar-nav {
+                flex: 1 !important;
+                overflow-y: auto !important;
+                padding-bottom: 1rem !important;
+            }
+
+
+
+            .sidebar.active .user-profile {
+                display: flex !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                padding: 1rem !important;
+                border-bottom: 1px solid var(--border-color) !important;
+            }
+
+
+
+            .sidebar .user-profile {
+                display: flex !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                padding: 1rem !important;
+                border-bottom: 1px solid var(--border-color) !important;
+            }
+
+
+
+        }
+
+
+
+        @media (max-width: 480px) {
+            .sidebar.active .sidebar-footer {
+                padding: 1.5rem 0.5rem 5rem 0.5rem !important;
+                padding-bottom: calc(env(safe-area-inset-bottom, 5rem) + 3rem) !important;
+                min-height: 140px !important;
+            }
+
+
+
+            .sidebar .sidebar-footer {
+                padding: 1.5rem 0.5rem 5rem 0.5rem !important;
+                padding-bottom: calc(env(safe-area-inset-bottom, 5rem) + 3rem) !important;
+                min-height: 140px !important;
+            }
+
+
+
+            .sidebar.active .sidebar-footer .sidebar-item {
+                padding: 0.625rem 0.75rem !important;
+                font-size: 0.875rem !important;
+                margin-bottom: 0.25rem !important;
+            }
+
+
+
+            .sidebar .sidebar-footer .sidebar-item {
+                padding: 0.625rem 0.75rem !important;
+                font-size: 0.875rem !important;
+                margin-bottom: 0.25rem !important;
+            }
+
+
+
+            .sidebar.active .sidebar-footer .sidebar-item .sidebar-icon {
+                font-size: 1.125rem !important;
+            }
+
+
+
+            .sidebar .sidebar-footer .sidebar-item .sidebar-icon {
+                font-size: 1.125rem !important;
+            }
+        }
+
+
+
+    </style>
+
+
+
+    <!-- ====== ionicons ======= -->
+
+
+
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+
+
+
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+
+
+    <!-- Medical Treatment Record Modal -->
+    <div class="modal" id="treatmentModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000;">
+        <div class="modal-content" style="background: white; margin: 4% auto; padding: 0; border-radius: 12px; width: 94%; max-width: 600px; max-height: 92vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+            <div class="modal-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1.5rem; border-radius: 12px 12px 0 0; position: relative; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                    <div style="display: flex; align-items: center; gap: 1rem; flex: 1; min-width: 200px;">
+                        <div style="width: 40px; height: 40px; background: rgba(255,255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                            <ion-icon name="medical-outline" style="font-size: 1.2rem; color: white;"></ion-icon>
+                        </div>
+                        <div>
+                            <h2 style="margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: 0.5px;">Medical Treatment Record</h2>
+                            <p style="margin: 0.25rem 0 0 0; font-size: 0.8rem; opacity: 0.9;">Document and manage student medical treatments</p>
+                        </div>
+                    </div>
+                    <button onclick="closeTreatmentModal()" style="background: rgba(255,255,255,255,0.2); border: none; color: black; font-size: 1.5rem; cursor: pointer; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; position: relative;">
+                        <ion-icon name="close-outline" style="font-size: 1.2rem;"></ion-icon>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body" style="padding: 1.25rem;">
+                <div style="display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+                    <div>
+                        <h3 style="margin: 0 0 0.75rem 0; color: #333; font-size: 1rem; font-weight: 600;">Student Information</h3>
+                        <div style="padding: 1rem; border: 2px solid #bed0ec; border-radius: 8px; background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);">
+                            <p style="margin: 0.5rem 0; color: #666; font-size: 0.9rem;"><strong>Name:</strong> <span id="treatmentStudentName">Juan Dela Cruz</span></p>
+                            <p style="margin: 0.5rem 0; color: #666; font-size: 0.9rem;"><strong>Student ID:</strong> <span id="treatmentStudentId">2023001</span></p>
+                            <p style="margin: 0.5rem 0; color: #666; font-size: 0.9rem;"><strong>Date:</strong> <span id="treatmentDate">February 13, 2026</span></p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="margin: 0 0 0.75rem 0; color: #333; font-size: 1rem; font-weight: 600;">Chief Complaint</h3>
+                        <div style="padding: 1rem; border: 2px solid #bed0ec; border-radius: 8px; background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);">
+                            <p id="treatmentChiefComplaint" style="margin: 0; color: #333; line-height: 1.5; font-size: 0.9rem;">Patient reports headache and mild fever for the past two days</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <h3 style="margin: 0 0 0.75rem 0; color: #333; font-size: 1rem; font-weight: 600;">Treatment / Management / Medicine</h3>
+                    <div style="background: #f7f7f7; padding: 1.25rem; border-radius: 8px; border-left: 4px solid #bed0ec;">
+                        <textarea id="treatmentManagement" style="width: 100%; min-height: 96px; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.9rem; resize: vertical; font-family: inherit;" placeholder="Enter treatment plan and prescribed medicines...">Administered paracetamol 500mg for fever, advised rest and hydration monitoring
+Vitamin C supplements - daily
+Oral rehydration salts - as needed for hydration
+Follow-up consultation scheduled for tomorrow to monitor progress</textarea>
+                    </div>
+                </div>
+
+                <div id="treatmentModalActions" style="display: flex; flex-direction: row; gap: 0.75rem; margin-top: 1rem;">
+                    <button onclick="saveTreatmentRecord()" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 0.875rem 1.5rem; border-radius: 8px; cursor: pointer; font-size: 0.95rem; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3); order: 2;">
+                        <span style="display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                            <ion-icon name="checkmark-circle-outline" style="font-size: 1.1rem;"></ion-icon>
+                            Save Treatment Record
+                        </span>
+                    </button>
+                    <button onclick="closeTreatmentModal()" style="background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%); color: #374151; border: 1px solid #d1d5db; padding: 0.875rem 1.5rem; border-radius: 8px; cursor: pointer; font-size: 0.95rem; font-weight: 500; transition: all 0.3s ease; box-shadow: 0 2px 4px rgba(0,0,0,0.1); order: 1;">
+                        <span style="display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                            <ion-icon name="close-circle-outline" style="font-size: 1.1rem;"></ion-icon>
+                            Cancel
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Responsive Styles -->
+    <style>
+        @media (min-width: 768px) {
+            #treatmentModal .modal-content {
+                margin: 5% auto;
+                width: 90%;
+            }
+            
+            #treatmentModal .modal-header {
+                padding: 2rem;
+            }
+            
+            #treatmentModal .modal-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            #treatmentModal .modal-header p {
+                font-size: 0.875rem;
+            }
+            
+            #treatmentModal .modal-body {
+                padding: 2rem;
+            }
+            
+            #treatmentModal .modal-body > div:first-child {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+                margin-bottom: 4rem;
+            }
+            
+            #treatmentModal .modal-body h3 {
+                font-size: 1.1rem;
+                margin-bottom: 1rem;
+            }
+            
+            #treatmentModal .modal-body p,
+            #treatmentModal .modal-body textarea {
+                font-size: 1rem;
+            }
+            
+            #treatmentModal .modal-body textarea {
+                min-height: 150px;
+                padding: 1rem;
+            }
+            
+            #treatmentModalActions {
+                display: grid;
+                grid-template-columns: 2fr 2fr;
+                gap: 0.75rem;
+            }
+            
+            #treatmentModalActions button {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            #treatmentModal .modal-content {
+                width: 98%;
+                margin: 1% auto;
+                max-height: 98vh;
+            }
+            
+            #treatmentModal .modal-header {
+                padding: 1rem;
+            }
+            
+            #treatmentModal .modal-header h2 {
+                font-size: 1.1rem;
+            }
+            
+            #treatmentModal .modal-body {
+                padding: 1rem;
+            }
+            
+            #treatmentModal .modal-body textarea {
+                min-height: 100px;
+                padding: 0.5rem;
+            }
+        }
+
+
+
+        .main-content .content-section button {
+            transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+            will-change: transform;
+        }
+
+
+
+        .main-content .content-section button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 18px rgba(17, 24, 39, 0.12);
+            filter: brightness(1.02);
+        }
+
+
+
+        .main-content .content-section button:active {
+            transform: translateY(0);
+            box-shadow: 0 6px 12px rgba(17, 24, 39, 0.10);
+            filter: brightness(0.99);
+        }
+
+
+
+        .main-content .content-section button:focus {
+            outline: none;
+        }
+
+
+
+        .main-content .content-section button:focus-visible {
+            outline: 3px solid rgba(59, 130, 246, 0.35);
+            outline-offset: 2px;
+        }
+
+
+
+        #pending-section .table-wrapper tbody tr:hover {
+            background: #f8f9fa;
+        }
+    </style>
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+
+</head>
+
+
+
+<body class="dashboard-layout">
+
+
+
+    <div class="sidebar" id="sidebar">
+
+
+
+        <div class="sidebar-header">
+
+
+
+            <div style="display: flex; align-items: center; gap: 0.75rem; flex: 1;">
+
+
+
+                <div class="logo"><ion-icon name="medical-outline"></ion-icon></div>
+
+
+
+                <h2 class="sidebar-title">AdminPortal</h2>
+
+
+
+            </div>
+
+
+
+            <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar"><ion-icon name="close-outline"></ion-icon></button>
+
+
+
+        </div>
+
+
+
+        
+
+
+
+        <div class="user-profile">
+
+
+
+            <div class="user-icon"><ion-icon name="person-outline"></ion-icon></div>
+
+
+
+            <div class="user-info">
+
+
+
+                <div class="user-name" id="adminUserName">Sheeeshhh</div>
+
+
+
+                <div class="user-role">Nurse</div>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+
+
+        <nav class="sidebar-nav">
+
+
+
+            <a href="#" class="sidebar-item active" data-section="dashboard">
+
+
+
+                <span class="sidebar-icon"><ion-icon name="grid-outline"></ion-icon></span>
+
+
+
+                <span class="sidebar-text">Dashboard</span>
+
+
+
+            </a>
+
+
+
+            <a href="#" class="sidebar-item" data-section="pending">
+
+
+
+                <span class="sidebar-icon"><ion-icon name="heart-outline"></ion-icon></span>
+
+
+
+                <span class="sidebar-text">Consultation</span>
+
+
+
+            </a>
+
+
+
+            <a href="#" class="sidebar-item" data-section="approved">
+
+
+
+                <span class="sidebar-icon"><ion-icon name="calendar-number-outline"></ion-icon></span>
+
+
+
+                <span class="sidebar-text">Appointment</span>
+
+
+
+            </a>
+
+
+
+        </nav>
+
+
+
+
+
+
+
+        <div class="sidebar-footer">
+
+
+
+            <a href="#" class="sidebar-item" id="logoutBtn">
+
+
+
+                <span class="sidebar-icon"><ion-icon name="log-out-outline"></ion-icon></span>
+
+
+
+                <span class="sidebar-text">Logout</span>
+
+
+
+            </a>
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+
+
+    <div class="main-content">
+
+
+
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Open menu">
+
+
+
+            <ion-icon name="menu-outline"></ion-icon>
+
+
+
+        </button>
+
+
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+
+        
+
+
+
+        <!-- Dashboard Section -->
+
+
+
+        <section id="dashboard-section" class="content-section active">
+
+
+
+            <div class="dashboard-header">
+
+
+
+                <h1>Dashboard</h1>
+
+
+
+            </div>
+
+
+
+            <div style="margin-top: 1.5rem;">
+
+
+
+                <div style="background: linear-gradient(135deg, #3b82f6 0%, #fbbf24 100%);; border-radius: 16px; padding: 1.5rem; color: white; box-shadow: 0 10px 25px rgba(0,0,0,0.12);">
+
+
+
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
+
+
+
+                        <div style="min-width: 220px;">
+
+
+
+                            <h2 style="margin: 0; font-size: 1.25rem; font-weight: 700;">Nurse Overview</h2>
+
+
+
+                            <p style="margin: 0.25rem 0 0 0; opacity: 0.95; font-size: 0.9rem;">Quick view of consultations and appointments</p>
+
+
+
+                        </div>
+
+
+
+                        <div style="display: flex; gap: 0.75rem;">
+
+
+
+                            <button onclick="navigateToSection('pending')" style="background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 0.65rem 1rem; border-radius: 10px; cursor: pointer; font-weight: 600;">Medical Consultation</button>
+
+
+
+                            <button onclick="navigateToSection('approved')" style="background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 0.65rem 1rem; border-radius: 10px; cursor: pointer; font-weight: 600;">Appointment</button>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1.25rem;">
+
+
+
+                    <div style="background: white; border-radius: 14px; padding: 1.25rem; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border: 1px solid #eef2f7;">
+
+
+
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+
+
+
+                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+
+
+
+                                <div style="width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%); display: flex; align-items: center; justify-content: center;">
+
+
+
+                                    <ion-icon name="medkit-outline" style="color: white; font-size: 1.25rem;"></ion-icon>
+
+
+
+                                </div>
+
+
+
+                                <div>
+
+
+
+                                    <h3 style="margin: 0; color: #111827; font-size: 1.05rem;">Medical Consultations</h3>
+
+
+
+                                    <p style="margin: 0.2rem 0 0 0; color: #6b7280; font-size: 0.85rem;">Pending and confirmed consultations</p>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                            <span style="background: #eff6ff; color: #1d4ed8; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700;">Overview</span>
+
+
+
+                        </div>
+
+
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1rem;">
+
+
+
+                            <div style="background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 12px; padding: 0.9rem;">
+
+
+
+                                <div style="color: #6b7280; font-size: 0.8rem;">Pending</div>
+
+
+
+                                <div id="dashboardConsultationsPendingCount" style="margin-top: 0.35rem; font-size: 1.4rem; font-weight: 800; color: #111827;">3</div>
+
+
+
+                            </div>
+
+
+
+                            <div style="background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 12px; padding: 0.9rem;">
+
+
+
+                                <div style="color: #6b7280; font-size: 0.8rem;">Confirmed</div>
+
+
+
+                                <div id="dashboardConsultationsConfirmedCount" style="margin-top: 0.35rem; font-size: 1.4rem; font-weight: 800; color: #111827;">2</div>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                        <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
+
+
+
+                            <button onclick="navigateToSection('pending')" style="background: #3b82f6; color: white; border: none; padding: 0.65rem 1rem; border-radius: 10px; cursor: pointer; font-weight: 700; box-shadow: 0 6px 14px rgba(59,130,246,0.25);">Go to Consultations</button>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                    <div style="background: white; border-radius: 14px; padding: 1.25rem; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border: 1px solid #eef2f7;">
+
+
+
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+
+
+
+                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+
+
+
+                                <div style="width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%); display: flex; align-items: center; justify-content: center;">
+
+
+
+                                    <ion-icon name="calendar-outline" style="color: white; font-size: 1.25rem;"></ion-icon>
+
+
+
+                                </div>
+
+
+
+                                <div>
+
+
+
+                                    <h3 style="margin: 0; color: #111827; font-size: 1.05rem;">Appointments</h3>
+
+
+
+                                    <p style="margin: 0.2rem 0 0 0; color: #6b7280; font-size: 0.85rem;">Pending requests and scheduled slots</p>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                            <span style="background: #fffbeb; color: #92400e; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700;">Today</span>
+
+
+
+                        </div>
+
+
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1rem;">
+
+
+
+                            <div style="background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 12px; padding: 0.9rem;">
+
+
+
+                                <div style="color: #6b7280; font-size: 0.8rem;">Pending</div>
+
+
+
+                                <div id="dashboardAppointmentsPendingCount" style="margin-top: 0.35rem; font-size: 1.4rem; font-weight: 800; color: #111827;">2</div>
+
+
+
+                            </div>
+
+
+
+                            <div style="background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 12px; padding: 0.9rem;">
+
+
+
+                                <div style="color: #6b7280; font-size: 0.8rem;">Scheduled</div>
+
+
+
+                                <div id="dashboardAppointmentsScheduledCount" style="margin-top: 0.35rem; font-size: 1.4rem; font-weight: 800; color: #111827;">3</div>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                        <div style="display: flex; justify-content: flex-end; margin-top: 1rem; gap: 0.5rem;">
+
+
+
+                            <button onclick="navigateToSection('approved')" style="background: #111827; color: white; border: none; padding: 0.65rem 1rem; border-radius: 10px; cursor: pointer; font-weight: 700;">Open Appointments</button>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; margin-top: 1.25rem; padding-bottom: 0.5rem;">
+
+
+
+                    <div style="background: white; border-radius: 14px; padding: 1.25rem; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border: 1px solid #eef2f7; overflow: hidden;">
+
+
+
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+
+
+
+                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+
+
+
+                                <div style="width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%); display: flex; align-items: center; justify-content: center;">
+
+
+
+                                    <ion-icon name="medkit-outline" style="color: white; font-size: 1.2rem;"></ion-icon>
+
+
+
+                                </div>
+
+
+
+                                <div>
+
+
+
+                                    <h3 style="margin: 0; color: #111827; font-size: 1.05rem;">Medical Consultation</h3>
+
+
+
+                                    <p style="margin: 0.2rem 0 0 0; color: #6b7280; font-size: 0.85rem;">Overview list of students</p>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                            <span style="background: #eff6ff; color: #1d4ed8; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700;">Today</span>
+
+
+
+                        </div>
+
+
+
+                        <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.75rem;">
+
+
+
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem; background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 12px;">
+
+
+
+                                <div style="display: flex; align-items: center; gap: 0.75rem; min-width: 0;">
+
+
+
+                                    <div style="width: 36px; height: 36px; border-radius: 10px; background: #3b82f6; color: white; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: 0 0 auto;">JD</div>
+
+
+
+                                    <div style="min-width: 0;">
+
+
+
+                                        <div style="font-weight: 800; color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Juan Dela Cruz</div>
+
+
+
+                                        <div style="color: #6b7280; font-size: 0.85rem;">Pending • 10:00 AM</div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <span style="background: #fff3cd; color: #856404; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 800; flex: 0 0 auto;">Pending</span>
+
+
+
+                            </div>
+
+
+
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem; background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 12px;">
+
+
+
+                                <div style="display: flex; align-items: center; gap: 0.75rem; min-width: 0;">
+
+
+
+                                    <div style="width: 36px; height: 36px; border-radius: 10px; background: #10b981; color: white; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: 0 0 auto;">MS</div>
+
+
+
+                                    <div style="min-width: 0;">
+
+
+
+                                        <div style="font-weight: 800; color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Maria Santos</div>
+
+
+
+                                        <div style="color: #6b7280; font-size: 0.85rem;">Confirmed • 2:00 PM</div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <span style="background: #e8f5e8; color: #155724; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 800; flex: 0 0 auto;">Confirmed</span>
+
+
+
+                            </div>
+
+
+
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem; background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 12px;">
+
+
+
+                                <div style="display: flex; align-items: center; gap: 0.75rem; min-width: 0;">
+
+
+
+                                    <div style="width: 36px; height: 36px; border-radius: 10px; background: #111827; color: white; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: 0 0 auto;">AR</div>
+
+
+
+                                    <div style="min-width: 0;">
+
+
+
+                                        <div style="font-weight: 800; color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Alex Reyes</div>
+
+
+
+                                        <div style="color: #6b7280; font-size: 0.85rem;">Pending • 3:30 PM</div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <span style="background: #fff3cd; color: #856404; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 800; flex: 0 0 auto;">Pending</span>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                        <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
+
+
+
+                            <button onclick="navigateToSection('pending')" style="background: #3b82f6; color: white; border: none; padding: 0.65rem 1rem; border-radius: 10px; cursor: pointer; font-weight: 800; box-shadow: 0 6px 14px rgba(59,130,246,0.25);">View All</button>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                    <div style="background: white; border-radius: 14px; padding: 1.25rem; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border: 1px solid #eef2f7; overflow: hidden;">
+
+
+
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+
+
+
+                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+
+
+
+                                <div style="width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%); display: flex; align-items: center; justify-content: center;">
+
+
+
+                                    <ion-icon name="calendar-outline" style="color: white; font-size: 1.2rem;"></ion-icon>
+
+
+
+                                </div>
+
+
+
+                                <div>
+
+
+
+                                    <h3 style="margin: 0; color: #111827; font-size: 1.05rem;">Appointment</h3>
+
+
+
+                                    <p style="margin: 0.2rem 0 0 0; color: #6b7280; font-size: 0.85rem;">Overview list of students</p>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                            <span style="background: #fffbeb; color: #92400e; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700;">Today</span>
+
+
+
+                        </div>
+
+
+
+                        <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.75rem;">
+
+
+
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem; background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 12px;">
+
+
+
+                                <div style="display: flex; align-items: center; gap: 0.75rem; min-width: 0;">
+
+
+
+                                    <div style="width: 36px; height: 36px; border-radius: 10px; background: #f59e0b; color: white; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: 0 0 auto;">JD</div>
+
+
+
+                                    <div style="min-width: 0;">
+
+
+
+                                        <div style="font-weight: 800; color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Juan Dela Cruz</div>
+
+
+
+                                        <div style="color: #6b7280; font-size: 0.85rem;">Scheduled • 10:00 AM</div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <span style="background: #e8f5e8; color: #155724; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 800; flex: 0 0 auto;">Scheduled</span>
+
+
+
+                            </div>
+
+
+
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem; background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 12px;">
+
+
+
+                                <div style="display: flex; align-items: center; gap: 0.75rem; min-width: 0;">
+
+
+
+                                    <div style="width: 36px; height: 36px; border-radius: 10px; background: #10b981; color: white; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: 0 0 auto;">MS</div>
+
+
+
+                                    <div style="min-width: 0;">
+
+
+
+                                        <div style="font-weight: 800; color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Maria Santos</div>
+
+
+
+                                        <div style="color: #6b7280; font-size: 0.85rem;">Pending • Request</div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <span style="background: #fff3cd; color: #856404; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 800; flex: 0 0 auto;">Pending</span>
+
+
+
+                            </div>
+
+
+
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem; background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 12px;">
+
+
+
+                                <div style="display: flex; align-items: center; gap: 0.75rem; min-width: 0;">
+
+
+
+                                    <div style="width: 36px; height: 36px; border-radius: 10px; background: #111827; color: white; font-weight: 800; display: flex; align-items: center; justify-content: center; flex: 0 0 auto;">LC</div>
+
+
+
+                                    <div style="min-width: 0;">
+
+
+
+                                        <div style="font-weight: 800; color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Luis Cruz</div>
+
+
+
+                                        <div style="color: #6b7280; font-size: 0.85rem;">Scheduled • 3:30 PM</div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <span style="background: #e8f5e8; color: #155724; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 800; flex: 0 0 auto;">Scheduled</span>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                        <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
+
+
+
+                            <button onclick="navigateToSection('approved')" style="background: #111827; color: white; border: none; padding: 0.65rem 1rem; border-radius: 10px; cursor: pointer; font-weight: 800;">View All</button>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+        </section>
+
+
+
+        <section id="schedule-section" class="content-section">
+
+
+
+            <div class="dashboard-header">
+
+
+
+                <h1>Schedule</h1>
+
+
+
+            </div>
+        </section>
+
+
+
+        <!-- Today's Schedule Section -->
+
+
+
+        <section id="approved-section" class="content-section">
+
+
+
+            <div class="dashboard-header">
+
+
+
+                <h1>Appointment</h1>
+
+
+
+            </div>
+
+
+
+            <div class="subsection-header" style="background: linear-gradient(135deg, #3b82f6 0%, #fbbf24 100%);">
+
+
+
+                <div>
+
+
+
+                    <h2 style="color: white;">Manage Appointment</h2>
+
+
+
+                    <p style="color: white; font-size: 0.8125rem; margin-top: 0.25rem;">View and manage today's consultations and appointments</p>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+            <div class="appointment-tabs" style="margin-top: 1.5rem;">
+
+
+
+                <button class="appointment-tab active" data-view="pending">Pending Appointments</button>
+
+
+
+                <button class="appointment-tab" data-view="scheduled">Scheduled</button>
+
+
+
+            </div>
+
+
+
+            <div id="appointmentPendingView" style="margin-top: 1.5rem;">
+
+
+
+                <div style="background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); overflow: hidden;">
+
+
+
+                    <div style="padding: 1.5rem; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; justify-content: space-between;">
+
+
+
+                        <div>
+
+
+
+                            <h3 style="margin: 0; color: #333; font-size: 1.125rem;">Pending Appointments</h3>
+
+
+
+                            <p style="margin: 0.25rem 0 0 0; color: #666; font-size: 0.875rem;">Review requests before they appear in scheduled appointments</p>
+
+
+
+                        </div>
+
+
+
+                        <span id="appointmentPendingCountBadge" style="background: #fff3cd; color: #856404; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600;">2</span>
+
+
+
+                    </div>
+
+
+
+                    <div style="padding: 1.5rem;">
+
+
+
+                        <div id="appointmentPendingList" style="display: flex; flex-direction: column; gap: 1rem;">
+
+
+
+                            <div style="border: 1px solid #e5e7eb; border-radius: 12px; padding: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+
+
+
+                                <div style="display: flex; align-items: center; gap: 0.75rem; min-width: 0;">
+
+
+
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: #3b82f6; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; flex: 0 0 auto;">JD</div>
+
+
+
+                                    <div style="min-width: 0;">
+
+
+
+                                        <div style="font-weight: 600; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Juan Dela Cruz</div>
+
+
+
+                                        <div style="font-size: 0.875rem; color: #666;">Student ID: 2023001</div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <div style="text-align: right; flex: 0 0 auto;">
+
+
+
+                                    <div style="font-size: 0.875rem; color: #333; font-weight: 600;">Requested: Feb 14, 2026</div>
+
+
+
+                                    <div style="font-size: 0.75rem; color: #666;">Medical Consultation</div>
+
+
+
+                                </div>
+
+
+
+                                <div style="display: flex; gap: 0.5rem; flex: 0 0 auto;">
+
+
+
+                                    <button class="btn btn-sm" style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Approve</button>
+
+
+
+                                    <button class="btn btn-sm" style="background: #f8f9fa; color: #333; border: 1px solid #dee2e6; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Decline</button>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                            <div style="border: 1px solid #e5e7eb; border-radius: 12px; padding: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+
+
+
+                                <div style="display: flex; align-items: center; gap: 0.75rem; min-width: 0;">
+
+
+
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: #28a745; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; flex: 0 0 auto;">MS</div>
+
+
+
+                                    <div style="min-width: 0;">
+
+
+
+                                        <div style="font-weight: 600; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Maria Santos</div>
+
+
+
+                                        <div style="font-size: 0.875rem; color: #666;">Student ID: 2023002</div>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <div style="text-align: right; flex: 0 0 auto;">
+
+
+
+                                    <div style="font-size: 0.875rem; color: #333; font-weight: 600;">Requested: Feb 14, 2026</div>
+
+
+
+                                    <div style="font-size: 0.75rem; color: #666;">Health Screening</div>
+
+
+
+                                </div>
+
+
+
+                                <div style="display: flex; gap: 0.5rem; flex: 0 0 auto;">
+
+
+
+                                    <button class="btn btn-sm" style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Approve</button>
+
+
+
+                                    <button class="btn btn-sm" style="background: #f8f9fa; color: #333; border: 1px solid #dee2e6; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Decline</button>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                        <div id="appointmentPendingFooter" style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+
+
+
+                            <div style="color: #666; font-size: 0.875rem;">
+
+
+
+                                <span>Showing <strong id="appointmentPendingShowing">0</strong> of <strong id="appointmentPendingTotal">0</strong> pending appointments</span>
+
+
+
+                            </div>
+
+
+
+                            <div style="display: flex; gap: 0.5rem;">
+
+
+
+                                <button id="appointmentPendingPrev" class="btn btn-sm" style="background: #f8f9fa; color: #333; border: 1px solid #dee2e6; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Previous</button>
+
+
+
+                                <button id="appointmentPendingNext" class="btn btn-sm" style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Next</button>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+            <div id="appointmentScheduledView" style="display: none;">
+
+
+
+                <div class="schedule-timeline" style="margin-top: 2rem;">
+
+
+
+                    <div class="timeline-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; padding: 1rem; background: white; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+
+
+
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+
+
+
+                        <ion-icon name="calendar-outline" style="color: #28a745; font-size: 1.5rem;"></ion-icon>
+
+
+
+                        <div>
+
+
+
+                            <h3 style="margin: 0; color: #333;">Today, February 13, 2026</h3>
+
+
+
+                            <p style="margin: 0; color: #666; font-size: 0.875rem;">8 consultations scheduled</p>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                    <div style="display: flex; gap: 0.5rem;">
+
+
+
+                        <button id="appointmentDayToggle" class="btn btn-sm" data-view="day" style="background: #e8f5e8; border: 1px solid #28a745; padding: 0.5rem 1rem; border-radius: 6px; color: #28a745; cursor: pointer;">Day View</button>
+
+
+
+                        <button id="appointmentWeekToggle" class="btn btn-sm" data-view="week" style="background: #f8f9fa; border: 1px solid #dee2e6; padding: 0.5rem 1rem; border-radius: 6px; color: #333; cursor: pointer;">Week View</button>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+                <div id="appointmentDayView">
+
+
+
+                    <!-- Time Slots -->
+
+
+
+                    <div class="time-slots" style="display: flex; flex-direction: column; gap: 1rem;">
+
+
+
+                    <!-- Morning Slot -->
+
+
+
+                    <div class="time-slot" style="display: flex; gap: 1rem; flex-direction: row;">
+
+
+
+                        <div class="time-label" style="min-width: 80px; text-align: right; font-weight: 600; color: #666; padding-top: 1rem;">10:00 AM</div>
+
+
+
+                        <div class="slot-content" style="flex: 1;">
+
+
+
+                            <div class="appointment-card" style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-left: 4px solid #3b82f6; position: relative;">
+
+
+
+                                <!-- Mobile Time Label -->
+
+
+
+                                <div class="mobile-time-label" style="display: none; position: absolute; top: 1rem; right: 1rem; background: #3b82f6; color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600;">10:00 AM</div>
+
+
+
+                                <div class="appointment-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+
+
+
+                                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+
+
+
+                                        <div class="patient-avatar" style="width: 40px; height: 40px; border-radius: 50%; background: #3b82f6; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">JD</div>
+
+
+
+                                        <div>
+
+
+
+                                            <h4 style="margin: 0; color: #333;">Juan Dela Cruz</h4>
+
+
+
+                                            <p style="margin: 0; color: #666; font-size: 0.875rem;">Student ID: 2023001</p>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                    <div style="text-align: right;">
+
+
+
+                                        <span class="status-badge" style="background: #e8f5e8; color: #28a745; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600;">Confirmed</span>
+
+
+
+                                        <p style="margin: 0.25rem 0 0 0; color: #666; font-size: 0.75rem;">Room 201</p>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <div class="appointment-details" style="display: flex; gap: 2rem;">
+
+
+
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                        <ion-icon name="medical-outline" style="color: #3b82f6;"></ion-icon>
+
+
+
+                                        <span style="color: #333; font-size: 0.875rem;">Medical Consultation</span>
+
+
+
+                                    </div>
+
+
+
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                        <ion-icon name="time-outline" style="color: #3b82f6;"></ion-icon>
+
+
+
+                                        <span style="color: #333; font-size: 0.875rem;">30 minutes</span>
+
+
+
+                                    </div>
+
+
+
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                        <ion-icon name="call-outline" style="color: #3b82f6;"></ion-icon>
+
+
+
+                                        <span style="color: #333; font-size: 0.875rem;">+63 912 345 6789</span>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <div class="appointment-actions" style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+
+
+
+                                    <button class="btn btn-sm" style="background: #f8f9fa; color: #333; border: 1px solid #dee2e6; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Reschedule</button>
+
+
+
+                                    <button class="btn btn-sm" style="background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Cancel</button>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                    <!-- Afternoon Slot -->
+
+
+
+                    <div class="time-slot" style="display: flex; gap: 1rem; flex-direction: row;">
+
+
+
+                        <div class="time-label" style="min-width: 80px; text-align: right; font-weight: 600; color: #666; padding-top: 1rem;">2:00 PM</div>
+
+
+
+                        <div class="slot-content" style="flex: 1;">
+
+
+
+                            <div class="appointment-card" style="background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-left: 4px solid #28a745; position: relative;">
+
+
+
+                                <!-- Mobile Time Label -->
+
+
+
+                                <div class="mobile-time-label" style="display: none; position: absolute; top: 1rem; right: 1rem; background: #28a745; color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600;">2:00 PM</div>
+
+
+
+                                <div class="appointment-header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+
+
+
+                                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+
+
+
+                                        <div class="patient-avatar" style="width: 40px; height: 40px; border-radius: 50%; background: #28a745; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">MS</div>
+
+
+
+                                        <div>
+
+
+
+                                            <h4 style="margin: 0; color: #333;">Maria Santos</h4>
+
+
+
+                                            <p style="margin: 0; color: #666; font-size: 0.875rem;">Student ID: 2023002</p>
+
+
+
+                                        </div>
+
+
+
+                                    </div>
+
+
+
+                                    <div style="text-align: right;">
+
+
+
+                                        <span class="status-badge" style="background: #e8f5e8; color: #28a745; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600;">Confirmed</span>
+
+
+
+                                        <p style="margin: 0.25rem 0 0 0; color: #666; font-size: 0.75rem;">Room 205</p>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <div class="appointment-details" style="display: flex; gap: 2rem;">
+
+
+
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                        <ion-icon name="heart-outline" style="color: #28a745;"></ion-icon>
+
+
+
+                                        <span style="color: #333; font-size: 0.875rem;">Health Screening</span>
+
+
+
+                                    </div>
+
+
+
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                        <ion-icon name="time-outline" style="color: #28a745;"></ion-icon>
+
+
+
+                                        <span style="color: #333; font-size: 0.875rem;">45 minutes</span>
+
+
+
+                                    </div>
+
+
+
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                        <ion-icon name="call-outline" style="color: #28a745;"></ion-icon>
+
+
+
+                                        <span style="color: #333; font-size: 0.875rem;">+63 923 456 7890</span>
+
+
+
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                                <div class="appointment-actions" style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+
+
+
+                                    <button class="btn btn-sm" style="background: #f8f9fa; color: #333; border: 1px solid #dee2e6; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Reschedule</button>
+
+
+
+                                    <button class="btn btn-sm" style="background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Cancel</button>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                    <!-- Available Slot -->
+
+
+
+                    <div class="time-slot" style="display: flex; gap: 1rem; flex-direction: row;">
+
+
+
+                        <div class="time-label" style="min-width: 80px; text-align: right; font-weight: 600; color: #666; padding-top: 1rem;">3:30 PM</div>
+
+
+
+                        <div class="slot-content" style="flex: 1;">
+
+
+
+                            <div class="available-slot" style="background: #f8f9fa; border: 2px dashed #dee2e6; border-radius: 12px; padding: 2rem; text-align: center; cursor: pointer; position: relative;" onclick="openScheduleModal()">
+
+                                <!-- Mobile Time Label -->
+
+
+
+                                <div class="mobile-time-label" style="display: none; position: absolute; top: 1rem; right: 1rem; background: #6c757d; color: white; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600;">3:30 PM</div>
+
+
+
+                                <ion-icon name="add-circle-outline" style="color: #28a745; font-size: 2rem; margin-bottom: 0.5rem;"></ion-icon>
+
+
+
+                                <p style="margin: 0; color: #666; font-weight: 600;">Available Slot</p>
+
+
+
+                                <p style="margin: 0.25rem 0 0 0; color: #999; font-size: 0.875rem;">Click to schedule appointment</p>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+                </div>
+
+
+
+                <div id="appointmentWeekView" style="display: none; margin-top: 1.5rem;">
+
+
+
+                    <div style="background: white; border-radius: 12px; padding: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border: 1px solid #eef2f7;">
+
+
+
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+
+
+
+                            <div style="min-width: 220px;">
+
+
+
+                                <div style="font-weight: 800; color: #111827;">Week Overview</div>
+
+
+
+                                <div style="color: #6b7280; font-size: 0.85rem;">Mon–Sun schedule at a glance</div>
+
+
+
+                            </div>
+
+
+
+                            <div style="display: flex; gap: 0.5rem;">
+
+
+
+                                <button class="btn btn-sm" style="background: #f8f9fa; border: 1px solid #dee2e6; padding: 0.5rem 0.9rem; border-radius: 10px; color: #111827; cursor: pointer;">Prev</button>
+
+
+
+                                <button class="btn btn-sm" style="background: #111827; border: 1px solid #111827; padding: 0.5rem 0.9rem; border-radius: 10px; color: white; cursor: pointer;">This Week</button>
+
+
+
+                                <button class="btn btn-sm" style="background: #f8f9fa; border: 1px solid #dee2e6; padding: 0.5rem 0.9rem; border-radius: 10px; color: #111827; cursor: pointer;">Next</button>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem;">
+
+
+
+                            <div style="border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
+
+
+
+                                <div style="padding: 0.75rem 0.9rem; background: #f8fafc; border-bottom: 1px solid #e5e7eb; font-weight: 800; color: #111827;">Mon</div>
+
+
+
+                                <div style="padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.6rem;">
+
+
+
+                                    <div style="padding: 0.7rem 0.75rem; border-radius: 12px; background: #eff6ff; border: 1px solid #dbeafe;">
+                                        <div style="font-weight: 800; color: #1e3a8a;">Juan Dela Cruz</div>
+                                        <div style="color: #1f2937; font-size: 0.8rem;">10:00 AM • Consultation</div>
+                                    </div>
+
+
+
+                                    <div style="padding: 0.7rem 0.75rem; border-radius: 12px; background: #ecfdf5; border: 1px solid #d1fae5;">
+                                        <div style="font-weight: 800; color: #065f46;">Sofia Bautista</div>
+                                        <div style="color: #1f2937; font-size: 0.8rem;">2:00 PM • Screening</div>
+                                    </div>
+
+
+
+                                </div>
+
+
+
+                            </div>
+
+
+
+                            <div style="border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
+                                <div style="padding: 0.75rem 0.9rem; background: #f8fafc; border-bottom: 1px solid #e5e7eb; font-weight: 800; color: #111827;">Tue</div>
+                                <div style="padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.6rem;">
+                                    <div style="padding: 0.7rem 0.75rem; border-radius: 12px; background: #fff7ed; border: 1px solid #fed7aa;">
+                                        <div style="font-weight: 800; color: #9a3412;">Kyla Garcia</div>
+                                        <div style="color: #1f2937; font-size: 0.8rem;">11:30 AM • Consultation</div>
+                                    </div>
+
+
+
+                                    <div style="padding: 0.7rem 0.75rem; border-radius: 12px; background: #eff6ff; border: 1px solid #dbeafe;">
+                                        <div style="font-weight: 800; color: #1e3a8a;">Jasmine Tan</div>
+                                        <div style="color: #1f2937; font-size: 0.8rem;">3:00 PM • Consultation</div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <div style="border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
+                                <div style="padding: 0.75rem 0.9rem; background: #f8fafc; border-bottom: 1px solid #e5e7eb; font-weight: 800; color: #111827;">Wed</div>
+                                <div style="padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.6rem;">
+                                    <div style="padding: 0.7rem 0.75rem; border-radius: 12px; background: #f5f3ff; border: 1px solid #ddd6fe;">
+                                        <div style="font-weight: 800; color: #5b21b6;">Rafael Morales</div>
+                                        <div style="color: #1f2937; font-size: 0.8rem;">1:00 PM • Consultation</div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <div style="border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
+                                <div style="padding: 0.75rem 0.9rem; background: #f8fafc; border-bottom: 1px solid #e5e7eb; font-weight: 800; color: #111827;">Thu</div>
+                                <div style="padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.6rem;">
+
+
+
+                                    <div style="padding: 0.7rem 0.75rem; border-radius: 12px; background: #ecfdf5; border: 1px solid #d1fae5;">
+                                        <div style="font-weight: 800; color: #065f46;">Alex Reyes</div>
+                                        <div style="color: #1f2937; font-size: 0.8rem;">9:30 AM • Screening</div>
+                                    </div>
+
+
+
+                                    <div style="padding: 0.7rem 0.75rem; border-radius: 12px; background: #f5f3ff; border: 1px solid #ddd6fe;">
+                                        <div style="font-weight: 800; color: #5b21b6;">Carla Mendoza</div>
+                                        <div style="color: #1f2937; font-size: 0.8rem;">1:30 PM • Consultation</div>
+                                    </div>
+
+
+
+                                </div>
+                            </div>
+
+
+
+                            <div style="border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
+                                <div style="padding: 0.75rem 0.9rem; background: #f8fafc; border-bottom: 1px solid #e5e7eb; font-weight: 800; color: #111827;">Fri</div>
+                                <div style="padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.6rem;">
+                                    <div style="padding: 0.7rem 0.75rem; border-radius: 12px; background: #fef2f2; border: 1px solid #fecaca;">
+                                        <div style="font-weight: 800; color: #991b1b;">Diego Padilla</div>
+                                        <div style="color: #1f2937; font-size: 0.8rem;">9:00 AM • Consultation</div>
+                                    </div>
+
+
+
+                                    <div style="padding: 0.7rem 0.75rem; border-radius: 12px; background: #fff7ed; border: 1px solid #fed7aa;">
+                                        <div style="font-weight: 800; color: #9a3412;">Nina Perez</div>
+                                        <div style="color: #1f2937; font-size: 0.8rem;">4:00 PM • Consultation</div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <div style="border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
+                                <div style="padding: 0.75rem 0.9rem; background: #f8fafc; border-bottom: 1px solid #e5e7eb; font-weight: 800; color: #111827;">Sat</div>
+                                <div style="padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.6rem;">
+
+
+
+                                    <div style="padding: 0.7rem 0.75rem; border-radius: 12px; background: #eff6ff; border: 1px solid #dbeafe;">
+                                        <div style="font-weight: 800; color: #1e3a8a;">Luis Cruz</div>
+                                        <div style="color: #1f2937; font-size: 0.8rem;">10:30 AM • Consultation</div>
+                                    </div>
+
+
+
+                                </div>
+                            </div>
+
+
+
+                            <div style="border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
+                                <div style="padding: 0.75rem 0.9rem; background: #f8fafc; border-bottom: 1px solid #e5e7eb; font-weight: 800; color: #111827;">Sun</div>
+                                <div style="padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.6rem;">
+
+
+
+                                    <div style="padding: 0.7rem 0.75rem; border-radius: 12px; background: #ecfdf5; border: 1px solid #d1fae5;">
+                                        <div style="font-weight: 800; color: #065f46;">Paolo Bautista</div>
+                                        <div style="color: #1f2937; font-size: 0.8rem;">1:00 PM • Screening</div>
+                                    </div>
+
+
+
+                                </div>
+                            </div>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+            </div>
+
+
+
+        </section>
+
+
+
+        <!-- Medical Consultation Section -->
+
+
+
+        <section id="pending-section" class="content-section">
+
+
+
+            <div class="dashboard-header">
+
+
+
+                <h1>Medical Consultation</h1>
+
+
+
+            </div>
+
+
+
+            <div class="subsection-header" style="background: linear-gradient(135deg, #3b82f6 0%, #fbbf24 100%);">
+
+
+
+                <div>
+
+
+
+                    <h2>Manage Students Concern</h2>
+
+
+
+                    <p>Manage students consultation, scheduling and request</p>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+            <!-- Medical Consultation content will go here -->
+
+
+
+            <div style="padding: .1rem;">
+
+
+
+                <!-- Consultations Table -->
+
+
+
+                <div class="consultations-table-container" style="background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); overflow: hidden; width: 100%;">
+
+
+
+                    
+
+
+
+                    <div class="table-content" style="padding: 1.5rem;">
+
+
+
+                        <!-- Filter Tabs -->
+
+
+
+                        <div class="filter-tabs" style="margin-bottom: 1.5rem;">
+
+
+
+                            <button class="filter-tab active" data-filter="Pending">
+
+
+
+                                <span>Pending</span>
+
+
+
+                                <span id="consultationsPendingBadge" style="background: #fee2e2; color: #b91c1c; padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600;">3</span>
+
+
+
+                            </button>
+
+
+
+                            <button class="filter-tab" data-filter="Confirmed">Confirmed</button>
+
+
+
+                        </div>
+
+
+
+                        <!-- Consultations Table -->
+
+
+
+                        <div class="table-wrapper" style="overflow-x: auto;">
+
+
+
+                            <table style="width: 100%; border-collapse: collapse; font-size: 0.875rem;">
+
+
+
+                                <thead>
+
+
+
+                                    <tr style="background: #f8f9fa;">
+
+
+
+                                        <th style="padding: 1rem; text-align: left; font-weight: 600; color: #333; border-bottom: 2px solid #dee2e6;">Student Name</th>
+
+
+
+                                        <th style="padding: 1rem; text-align: left; font-weight: 600; color: #333; border-bottom: 2px solid #dee2e6;">Date & Time</th>
+
+
+
+                                        <th style="padding: 1rem; text-align: left; font-weight: 600; color: #333; border-bottom: 2px solid #dee2e6;">Status</th>
+
+
+
+                                        <th style="padding: 1rem; text-align: left; font-weight: 600; color: #333; border-bottom: 2px solid #dee2e6;">Actions</th>
+
+
+
+                                    </tr>
+
+
+
+                                </thead>
+
+
+
+                                <tbody>
+
+
+
+                                    <!-- Pending Request 1 -->
+
+
+
+                                    <tr style="border-bottom: 1px solid #e5e7eb;">
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <div class="student-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: #3b82f6; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.75rem;">JD</div>
+
+
+
+                                                <div>
+
+
+
+                                                    <div style="font-weight: 600; color: #333;">Juan Dela Cruz</div>
+
+
+
+                                                    <div style="font-size: 0.75rem; color: #666;">Student ID: 2023001</div>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <ion-icon name="calendar-outline" style="color: #3b82f6; font-size: 1rem;"></ion-icon>
+
+
+
+                                                <span>Feb 13, 2026 - 10:00 AM</span>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <span class="status-badge pending" style="background: #fff3cd; color: #856404; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 500;">Pending</span>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; gap: 0.5rem;">
+
+
+
+                                                <button class="btn btn-sm btn-primary" style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Review</button>
+
+
+
+                                                <button class="btn btn-sm" style="background: #28a745; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Confirm</button>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                    </tr>
+
+
+
+                                    <!-- Today's Appointment 1 -->
+
+
+
+                                    <tr style="border-bottom: 1px solid #e5e7eb;">
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <div class="student-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: #28a745; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.75rem;">MS</div>
+
+
+
+                                                <div>
+
+
+
+                                                    <div style="font-weight: 600; color: #333;">Maria Santos</div>
+
+
+
+                                                    <div style="font-size: 0.75rem; color: #666;">Student ID: 2023002</div>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <ion-icon name="time-outline" style="color: #28a745; font-size: 1rem;"></ion-icon>
+
+
+
+                                                <span>Feb 13, 2026 - 2:00 PM</span>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <span class="status-badge confirmed" style="background: #e8f5e8; color: #28a745; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 500;">Confirmed</span>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; gap: 0.5rem;">
+
+
+
+                                                <button class="btn btn-sm btn-primary" style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Review</button>
+
+
+
+                                                <button class="btn btn-sm" style="background: #28a745; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Confirm</button>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                    </tr>
+
+
+
+                                    <!-- Urgent Case 1 -->
+
+
+
+                                    <tr style="border-bottom: 1px solid #e5e7eb;">
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <div class="student-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: #ff6b6b; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.75rem;">AK</div>
+
+
+
+                                                <div>
+
+
+
+                                                    <div style="font-weight: 600; color: #333;">Ana Kumar</div>
+
+
+
+                                                    <div style="font-size: 0.75rem; color: #666;">Student ID: 2023003</div>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <ion-icon name="time-outline" style="color: #3b82f6; font-size: 1rem;"></ion-icon>
+
+
+
+                                                <span>Feb 13, 2026 - 3:30 PM</span>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <span class="status-badge pending" style="background: #fff3cd; color: #856404; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 500;">Pending</span>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; gap: 0.5rem;">
+
+
+
+                                                <button class="btn btn-sm btn-primary" style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Review</button>
+
+
+
+                                                <button class="btn btn-sm" style="background: #28a745; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Confirm</button>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                    </tr>
+
+
+
+                                    <!-- Additional Student 4 -->
+
+
+
+                                    <tr style="border-bottom: 1px solid #e5e7eb;">
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <div class="student-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: #6c757d; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.75rem;">RL</div>
+
+
+
+                                                <div>
+
+
+
+                                                    <div style="font-weight: 600; color: #333;">Roberto Lopez</div>
+
+
+
+                                                    <div style="font-size: 0.75rem; color: #666;">Student ID: 2023004</div>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <ion-icon name="calendar-outline" style="color: #6c757d; font-size: 1rem;"></ion-icon>
+
+
+
+                                                <span>Feb 13, 2026 - 4:00 PM</span>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <span class="status-badge pending" style="background: #fff3cd; color: #856404; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 500;">Pending</span>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; gap: 0.5rem;">
+
+
+
+                                                <button class="btn btn-sm btn-primary" style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Review</button>
+
+
+
+                                                <button class="btn btn-sm" style="background: #28a745; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Confirm</button>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                    </tr>
+
+
+
+                                    <!-- Additional Student 5 -->
+
+
+
+                                    <tr style="border-bottom: 1px solid #e5e7eb;">
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <div class="student-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: #17a2b8; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.75rem;">EG</div>
+
+
+
+                                                <div>
+
+
+
+                                                    <div style="font-weight: 600; color: #333;">Elena Garcia</div>
+
+
+
+                                                    <div style="font-size: 0.75rem; color: #666;">Student ID: 2023005</div>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <ion-icon name="time-outline" style="color: #17a2b8; font-size: 1rem;"></ion-icon>
+
+
+
+                                                <span>Feb 13, 2026 - 5:00 PM</span>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <span class="status-badge confirmed" style="background: #e8f5e8; color: #28a745; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 500;">Confirmed</span>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; gap: 0.5rem;">
+
+
+
+                                                <button class="btn btn-sm btn-primary" style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Review</button>
+
+
+
+                                                <button class="btn btn-sm" style="background: #28a745; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Confirm</button>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                    </tr>
+
+
+
+                                    <tr style="border-bottom: 1px solid #e5e7eb;">
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <div class="student-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: #3b82f6; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.75rem;">LC</div>
+
+
+
+                                                <div>
+
+
+
+                                                    <div style="font-weight: 600; color: #333;">Luis Cruz</div>
+
+
+
+                                                    <div style="font-size: 0.75rem; color: #666;">Student ID: 2023004</div>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <ion-icon name="calendar-outline" style="color: #3b82f6; font-size: 1rem;"></ion-icon>
+
+
+
+                                                <span>Feb 14, 2026 - 8:30 AM</span>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <span class="status-badge pending" style="background: #fff3cd; color: #856404; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 500;">Pending</span>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; gap: 0.5rem;">
+
+
+
+                                                <button class="btn btn-sm btn-primary" style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Review</button>
+
+
+
+                                                <button class="btn btn-sm" style="background: #28a745; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Confirm</button>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                    </tr>
+
+
+
+                                    <tr style="border-bottom: 1px solid #e5e7eb;">
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <div class="student-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: #28a745; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.75rem;">AR</div>
+
+
+
+                                                <div>
+
+
+
+                                                    <div style="font-weight: 600; color: #333;">Alex Reyes</div>
+
+
+
+                                                    <div style="font-size: 0.75rem; color: #666;">Student ID: 2023005</div>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <ion-icon name="time-outline" style="color: #28a745; font-size: 1rem;"></ion-icon>
+
+
+
+                                                <span>Feb 14, 2026 - 9:15 AM</span>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <span class="status-badge confirmed" style="background: #e8f5e8; color: #28a745; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 500;">Confirmed</span>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; gap: 0.5rem;">
+
+
+
+                                                <button class="btn btn-sm btn-primary" style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Review</button>
+
+
+
+                                                <button class="btn btn-sm" style="background: #28a745; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Confirm</button>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                    </tr>
+
+
+
+                                    <tr style="border-bottom: 1px solid #e5e7eb;">
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <div class="student-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: #ff6b6b; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.75rem;">KG</div>
+
+
+
+                                                <div>
+
+
+
+                                                    <div style="font-weight: 600; color: #333;">Kyla Garcia</div>
+
+
+
+                                                    <div style="font-size: 0.75rem; color: #666;">Student ID: 2023006</div>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <ion-icon name="calendar-outline" style="color: #3b82f6; font-size: 1rem;"></ion-icon>
+
+
+
+                                                <span>Feb 14, 2026 - 10:30 AM</span>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <span class="status-badge pending" style="background: #fff3cd; color: #856404; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 500;">Pending</span>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; gap: 0.5rem;">
+
+
+
+                                                <button class="btn btn-sm btn-primary" style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Review</button>
+
+
+
+                                                <button class="btn btn-sm" style="background: #28a745; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Confirm</button>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                    </tr>
+
+
+
+                                    <tr style="border-bottom: 1px solid #e5e7eb;">
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <div class="student-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: #17a2b8; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.75rem;">NP</div>
+
+
+
+                                                <div>
+
+
+
+                                                    <div style="font-weight: 600; color: #333;">Nina Perez</div>
+
+
+
+                                                    <div style="font-size: 0.75rem; color: #666;">Student ID: 2023007</div>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <ion-icon name="time-outline" style="color: #17a2b8; font-size: 1rem;"></ion-icon>
+
+
+
+                                                <span>Feb 14, 2026 - 11:45 AM</span>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <span class="status-badge confirmed" style="background: #e8f5e8; color: #28a745; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 500;">Confirmed</span>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; gap: 0.5rem;">
+
+
+
+                                                <button class="btn btn-sm btn-primary" style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Review</button>
+
+
+
+                                                <button class="btn btn-sm" style="background: #28a745; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Confirm</button>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                    </tr>
+
+
+
+                                    <tr style="border-bottom: 1px solid #e5e7eb;">
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <div class="student-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: #6f42c1; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.75rem;">SB</div>
+
+
+
+                                                <div>
+
+
+
+                                                    <div style="font-weight: 600; color: #333;">Sofia Bautista</div>
+
+
+
+                                                    <div style="font-size: 0.75rem; color: #666;">Student ID: 2023008</div>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <ion-icon name="calendar-outline" style="color: #3b82f6; font-size: 1rem;"></ion-icon>
+
+
+
+                                                <span>Feb 14, 2026 - 1:00 PM</span>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <span class="status-badge pending" style="background: #fff3cd; color: #856404; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 500;">Pending</span>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; gap: 0.5rem;">
+
+
+
+                                                <button class="btn btn-sm btn-primary" style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Review</button>
+
+
+
+                                                <button class="btn btn-sm" style="background: #28a745; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Confirm</button>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                    </tr>
+
+
+
+                                    <tr style="border-bottom: 1px solid #e5e7eb;">
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <div class="student-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: #ff6b6b; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.75rem;">DP</div>
+
+
+
+                                                <div>
+
+
+
+                                                    <div style="font-weight: 600; color: #333;">Diego Padilla</div>
+
+
+
+                                                    <div style="font-size: 0.75rem; color: #666;">Student ID: 2023009</div>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <ion-icon name="time-outline" style="color: #ff6b6b; font-size: 1rem;"></ion-icon>
+
+
+
+                                                <span>Feb 14, 2026 - 1:45 PM</span>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <span class="status-badge confirmed" style="background: #e8f5e8; color: #28a745; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 500;">Confirmed</span>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; gap: 0.5rem;">
+
+
+
+                                                <button class="btn btn-sm btn-primary" style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Review</button>
+
+
+
+                                                <button class="btn btn-sm" style="background: #28a745; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Confirm</button>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                    </tr>
+
+
+
+                                    <tr style="border-bottom: 1px solid #e5e7eb;">
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <div class="student-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: #3b82f6; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.75rem;">JT</div>
+
+
+
+                                                <div>
+
+
+
+                                                    <div style="font-weight: 600; color: #333;">Jasmine Tan</div>
+
+
+
+                                                    <div style="font-size: 0.75rem; color: #666;">Student ID: 2023010</div>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <ion-icon name="calendar-outline" style="color: #3b82f6; font-size: 1rem;"></ion-icon>
+
+
+
+                                                <span>Feb 14, 2026 - 2:30 PM</span>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <span class="status-badge pending" style="background: #fff3cd; color: #856404; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 500;">Pending</span>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; gap: 0.5rem;">
+
+
+
+                                                <button class="btn btn-sm btn-primary" style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Review</button>
+
+
+
+                                                <button class="btn btn-sm" style="background: #28a745; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Confirm</button>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                    </tr>
+
+
+
+                                    <tr style="border-bottom: 1px solid #e5e7eb;">
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <div class="student-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: #28a745; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.75rem;">RM</div>
+
+
+
+                                                <div>
+
+
+
+                                                    <div style="font-weight: 600; color: #333;">Rafael Morales</div>
+
+
+
+                                                    <div style="font-size: 0.75rem; color: #666;">Student ID: 2023011</div>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <ion-icon name="time-outline" style="color: #28a745; font-size: 1rem;"></ion-icon>
+
+
+
+                                                <span>Feb 14, 2026 - 3:15 PM</span>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <span class="status-badge confirmed" style="background: #e8f5e8; color: #28a745; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 500;">Confirmed</span>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; gap: 0.5rem;">
+
+
+
+                                                <button class="btn btn-sm btn-primary" style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Review</button>
+
+
+
+                                                <button class="btn btn-sm" style="background: #28a745; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Confirm</button>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                    </tr>
+
+
+
+                                    <tr style="border-bottom: 1px solid #e5e7eb;">
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <div class="student-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: #6f42c1; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.75rem;">CM</div>
+
+
+
+                                                <div>
+
+
+
+                                                    <div style="font-weight: 600; color: #333;">Carla Mendoza</div>
+
+
+
+                                                    <div style="font-size: 0.75rem; color: #666;">Student ID: 2023012</div>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <ion-icon name="calendar-outline" style="color: #3b82f6; font-size: 1rem;"></ion-icon>
+
+
+
+                                                <span>Feb 14, 2026 - 4:00 PM</span>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <span class="status-badge pending" style="background: #fff3cd; color: #856404; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 500;">Pending</span>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; gap: 0.5rem;">
+
+
+
+                                                <button class="btn btn-sm btn-primary" style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Review</button>
+
+
+
+                                                <button class="btn btn-sm" style="background: #28a745; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Confirm</button>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                    </tr>
+
+
+
+                                    <tr style="border-bottom: 1px solid #e5e7eb;">
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <div class="student-avatar" style="width: 32px; height: 32px; border-radius: 50%; background: #17a2b8; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.75rem;">PB</div>
+
+
+
+                                                <div>
+
+
+
+                                                    <div style="font-weight: 600; color: #333;">Paolo Bautista</div>
+
+
+
+                                                    <div style="font-size: 0.75rem; color: #666;">Student ID: 2023013</div>
+
+
+
+                                                </div>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+
+
+
+                                                <ion-icon name="time-outline" style="color: #17a2b8; font-size: 1rem;"></ion-icon>
+
+
+
+                                                <span>Feb 14, 2026 - 4:45 PM</span>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <span class="status-badge confirmed" style="background: #e8f5e8; color: #28a745; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 500;">Confirmed</span>
+
+
+
+                                        </td>
+
+
+
+                                        <td style="padding: 1rem;">
+
+
+
+                                            <div style="display: flex; gap: 0.5rem;">
+
+
+
+                                                <button class="btn btn-sm btn-primary" style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Review</button>
+
+
+
+                                                <button class="btn btn-sm" style="background: #28a745; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Confirm</button>
+
+
+
+                                            </div>
+
+
+
+                                        </td>
+
+
+
+                                    </tr>
+
+
+
+                            </table>
+
+
+
+                        </div>
+
+
+
+                        <!-- Table Footer -->
+
+
+
+                        <div class="table-footer" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.5rem; background: #f8f9fa; border-top: 1px solid #e5e7eb;">
+
+
+
+                            <div style="color: #666; font-size: 0.875rem;">
+
+
+
+                                <span>Showing <strong>5</strong> of <strong>25</strong> consultations</span>
+
+
+
+                            </div>
+
+
+
+                            <div style="display: flex; gap: 0.5rem;">
+
+
+
+                                <button class="btn btn-sm" style="background: #f8f9fa; color: #333; border: 1px solid #dee2e6; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Previous</button>
+
+
+
+                                <button class="btn btn-sm" style="background: #3b82f6; color: white; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer;">Next</button>
+
+
+
+                            </div>
+
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+            </div>
+
+
+
+        </section>
+
+
+
+
+
+
+
+
+        
+    </div>
+
+    <!-- Schedule Management Modal -->
+
+
+   <div class="modal" id="scheduleModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
+
+        <div class="modal-content" style="background: white; border-radius: 16px; width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);">
+
+            <div class="modal-header" style="padding: 1.5rem; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; justify-content: space-between;">
+
+                <h2 style="margin: 0; color: #333; font-size: 1.5rem;">Manage Appointment</h2>
+
+                <button onclick="closeScheduleModal()" style="background: none; border: none; font-size: 1.5rem; color: #666; cursor: pointer; padding: 0.5rem;">×</button>
+
+            </div>
+
+            <div class="modal-body" style="padding: 1.5rem;">
+
+                <!-- Schedule Form -->
+
+
+                <form id="scheduleForm">
+
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+
+                        <label style="display: block; margin-bottom: 0.5rem; color: #333; font-weight: 600;">Student Name</label>
+
+                        <input type="text" style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem;" placeholder="Enter student name">
+
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+
+                        <label style="display: block; margin-bottom: 0.5rem; color: #333; font-weight: 600;">Student ID</label>
+
+                        <input type="text" style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem;" placeholder="Enter student ID">
+
+                    </div>
+
+                    <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+
+                        <div class="form-group">
+
+                            <label style="display: block; margin-bottom: 0.5rem; color: #333; font-weight: 600;">Date</label>
+
+                            <input type="date" style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem;">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label style="display: block; margin-bottom: 0.5rem; color: #333; font-weight: 600;">Time</label>
+
+                            <select style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem;">
+
+                                <option>9:00 AM</option>
+
+                                <option>10:00 AM</option>
+
+                                <option>11:00 AM</option>
+
+                                <option>1:00 PM</option>
+
+                                <option>2:00 PM</option>
+
+                                <option>3:00 PM</option>
+
+                                <option>4:00 PM</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+
+                        <label style="display: block; margin-bottom: 0.5rem; color: #333; font-weight: 600;">Consultation Type</label>
+
+                        <select style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem;">
+
+                            <option>Medical Consultation</option>
+
+                            <option>Health Screening</option>
+
+                            <option>Mental Health Consultation</option>
+
+                            <option>Follow-up Check</option>
+
+                            <option>Emergency Consultation</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+
+                        <label style="display: block; margin-bottom: 0.5rem; color: #333; font-weight: 600;">Duration</label>
+
+                        <select style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem;">
+
+                            <option>30 minutes</option>
+
+                            <option>45 minutes</option>
+
+                            <option>1 hour</option>
+
+                            <option>1.5 hours</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+
+                        <label style="display: block; margin-bottom: 0.5rem; color: #333; font-weight: 600;">Room</label>
+
+                        <select style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem;">
+
+                            <option>Room 201</option>
+
+                            <option>Room 202</option>
+
+                            <option>Room 203</option>
+
+                            <option>Room 204</option>
+
+                            <option>Room 205</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+
+                        <label style="display: block; margin-bottom: 0.5rem; color: #333; font-weight: 600;">Contact Number</label>
+
+                        <input type="tel" style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem;" placeholder="+63 XXX XXX XXXX">
+
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 1.5rem;">
+
+                        <label style="display: block; margin-bottom: 0.5rem; color: #333; font-weight: 600;">Notes</label>
+
+                        <textarea style="width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 8px; font-size: 1rem; min-height: 100px; resize: vertical;" placeholder="Additional notes or special requirements"></textarea>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <div class="modal-footer" style="padding: 1.5rem; border-top: 1px solid #e5e7eb; display: flex; gap: 1rem; justify-content: flex-end;">
+
+                <button onclick="closeScheduleModal()" style="background: #f8f9fa; color: #333; border: 1px solid #d1d5db; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: 500;">Cancel</button>
+
+                <button onclick="saveSchedule()" style="background: #28a745; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; font-weight: 600;">Save Appointment</button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+   <script src="asset/js/app.js"></script>
+   <script>
+       // Simple dashboard functionality for nurse page
+       document.addEventListener('DOMContentLoaded', function() {
+           console.log('Nurse Dashboard loaded successfully');
+           // ... (rest of the code remains the same)
+           // Mobile sidebar functionality
+           const sidebar = document.getElementById('sidebar');
+           const sidebarOverlay = document.getElementById('sidebarOverlay');
+           const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+           const sidebarClose = document.getElementById('sidebarClose');
+
+           function updateDashboardOverviewCounts() {
+               const consultationsPendingEl = document.getElementById('dashboardConsultationsPendingCount');
+               const consultationsConfirmedEl = document.getElementById('dashboardConsultationsConfirmedCount');
+               const appointmentsPendingEl = document.getElementById('dashboardAppointmentsPendingCount');
+               const appointmentsScheduledEl = document.getElementById('dashboardAppointmentsScheduledCount');
+               const consultationsPendingBadgeEl = document.getElementById('consultationsPendingBadge');
+
+               const statusBadges = document.querySelectorAll('#pending-section tbody .status-badge');
+               let consultationsPending = 0;
+               let consultationsConfirmed = 0;
+               statusBadges.forEach(badge => {
+                   const status = (badge.textContent || '').trim();
+                   if (status === 'Pending') consultationsPending++;
+                   if (status === 'Confirmed') consultationsConfirmed++;
+               });
+
+               const appointmentPendingCards = document.querySelectorAll('#appointmentPendingList > *');
+               const appointmentsPending = Array.from(appointmentPendingCards).filter(el => el.nodeType === 1).length;
+
+               const scheduledCards = document.querySelectorAll('#appointmentDayView .appointment-card');
+               const appointmentsScheduled = Array.from(scheduledCards).filter(el => el.nodeType === 1).length;
+
+               if (consultationsPendingEl) consultationsPendingEl.textContent = String(consultationsPending);
+               if (consultationsConfirmedEl) consultationsConfirmedEl.textContent = String(consultationsConfirmed);
+               if (appointmentsPendingEl) appointmentsPendingEl.textContent = String(appointmentsPending);
+               if (appointmentsScheduledEl) appointmentsScheduledEl.textContent = String(appointmentsScheduled);
+               if (consultationsPendingBadgeEl) consultationsPendingBadgeEl.textContent = String(consultationsPending);
+           }
+
+           function isMobileViewport() {
+               return window.innerWidth <= 768;
+           }
+
+           function openSidebar() {
+               if (sidebar) sidebar.classList.add('active');
+               if (sidebarOverlay) sidebarOverlay.classList.add('active');
+               document.body.style.overflow = 'hidden';
+               // Hide the mobile menu toggle button when sidebar is open
+               if (mobileMenuToggle && isMobileViewport()) mobileMenuToggle.style.display = 'none';
+           }
+
+           function closeSidebar() {
+               if (sidebar) sidebar.classList.remove('active');
+               if (sidebarOverlay) sidebarOverlay.classList.remove('active');
+               document.body.style.overflow = '';
+               // Show the mobile menu toggle button when sidebar is closed
+               if (!mobileMenuToggle) return;
+
+               if (isMobileViewport()) {
+                   mobileMenuToggle.style.display = 'block';
+               } else {
+                   mobileMenuToggle.style.display = '';
+               }
+           }
+
+           // Initialize event listeners
+           if (mobileMenuToggle) {
+               mobileMenuToggle.addEventListener('click', openSidebar);
+           }
+           
+           if (sidebarClose) {
+               sidebarClose.addEventListener('click', closeSidebar);
+           }
+           
+           if (sidebarOverlay) {
+               sidebarOverlay.addEventListener('click', closeSidebar);
+           }
+
+           // Navigation functionality
+           const sidebarItems = document.querySelectorAll('.sidebar-item[data-section]');
+           const sections = document.querySelectorAll('.content-section');
+
+           sidebarItems.forEach(item => {
+               item.addEventListener('click', (e) => {
+                   e.preventDefault();
+                   const targetSection = item.getAttribute('data-section');
+                   
+                   // Update active states
+                   sidebarItems.forEach(si => si.classList.remove('active'));
+                   item.classList.add('active');
+                   
+                   // Show/hide sections
+                   sections.forEach(section => {
+                       if (section.id === `${targetSection}-section`) {
+                           section.classList.add('active');
+                       } else {
+                           section.classList.remove('active');
+                       }
+                   });
+
+                   // Close sidebar on mobile
+                   if (window.innerWidth <= 768) {
+                       setTimeout(closeSidebar, 300);
+                   }
+               });
+           });
+
+           // Close sidebar when clicking on a menu item (mobile only)
+           document.querySelectorAll('.sidebar-item[data-section]').forEach(item => {
+               item.addEventListener('click', () => {
+                   if (window.innerWidth <= 768) {
+                       setTimeout(closeSidebar, 300);
+                   }
+               });
+           });
+
+           // Handle window resize
+           window.addEventListener('resize', () => {
+               if (window.innerWidth > 768) {
+                   closeSidebar();
+               } else {
+                   if (mobileMenuToggle && !sidebar?.classList.contains('active')) {
+                       mobileMenuToggle.style.display = 'block';
+                   }
+               }
+           });
+
+
+
+           // Appointment internal tabs
+           const appointmentTabs = document.querySelectorAll('#approved-section .appointment-tab');
+           const appointmentPendingView = document.getElementById('appointmentPendingView');
+           const appointmentScheduledView = document.getElementById('appointmentScheduledView');
+
+           // Appointment Pending pagination
+           let appointmentPendingPage = 1;
+           const appointmentPendingItemsPerPage = 7;
+           const appointmentPendingList = document.getElementById('appointmentPendingList');
+           const appointmentPendingPrev = document.getElementById('appointmentPendingPrev');
+           const appointmentPendingNext = document.getElementById('appointmentPendingNext');
+           const appointmentPendingShowing = document.getElementById('appointmentPendingShowing');
+           const appointmentPendingTotal = document.getElementById('appointmentPendingTotal');
+           const appointmentPendingCountBadge = document.getElementById('appointmentPendingCountBadge');
+
+           function renderAppointmentPending() {
+               if (!appointmentPendingList) return;
+               const cards = Array.from(appointmentPendingList.children).filter(el => el.nodeType === 1);
+               const total = cards.length;
+               const totalPages = Math.max(1, Math.ceil(total / appointmentPendingItemsPerPage));
+
+               if (appointmentPendingPage > totalPages) appointmentPendingPage = totalPages;
+               if (appointmentPendingPage < 1) appointmentPendingPage = 1;
+
+               const start = (appointmentPendingPage - 1) * appointmentPendingItemsPerPage;
+               const end = start + appointmentPendingItemsPerPage;
+
+               cards.forEach((card, idx) => {
+                   card.style.display = idx >= start && idx < end ? '' : 'none';
+               });
+
+               if (appointmentPendingShowing) {
+                   appointmentPendingShowing.textContent = total === 0 ? '0' : String(Math.min(appointmentPendingPage * appointmentPendingItemsPerPage, total));
+               }
+               if (appointmentPendingTotal) {
+                   appointmentPendingTotal.textContent = String(total);
+               }
+               if (appointmentPendingCountBadge) {
+                   appointmentPendingCountBadge.textContent = String(total);
+               }
+
+               updateDashboardOverviewCounts();
+
+               if (appointmentPendingPrev) {
+                   appointmentPendingPrev.style.opacity = appointmentPendingPage === 1 ? '0.5' : '1';
+                   appointmentPendingPrev.style.cursor = appointmentPendingPage === 1 ? 'not-allowed' : 'pointer';
+               }
+               if (appointmentPendingNext) {
+                   appointmentPendingNext.style.opacity = appointmentPendingPage === totalPages ? '0.5' : '1';
+                   appointmentPendingNext.style.cursor = appointmentPendingPage === totalPages ? 'not-allowed' : 'pointer';
+               }
+           }
+
+           function setAppointmentView(view) {
+               appointmentTabs.forEach(t => {
+                   t.style.borderBottom = '2px solid transparent';
+                   t.style.color = '#666';
+                   t.style.fontWeight = '500';
+                   t.classList.remove('active');
+               });
+
+               appointmentTabs.forEach(t => {
+                   if (t.getAttribute('data-view') === view) {
+                       t.style.borderBottom = '2px solid #3b82f6';
+                       t.style.color = '#3b82f6';
+                       t.style.fontWeight = '600';
+                       t.classList.add('active');
+                   }
+               });
+
+               if (appointmentPendingView) appointmentPendingView.style.display = view === 'pending' ? '' : 'none';
+               if (appointmentScheduledView) appointmentScheduledView.style.display = view === 'scheduled' ? '' : 'none';
+
+               if (view === 'scheduled') {
+                   const dayBtn = document.getElementById('appointmentDayToggle');
+                   if (dayBtn) {
+                       dayBtn.click();
+                   }
+               }
+
+               if (view === 'pending') {
+                   appointmentPendingPage = 1;
+                   renderAppointmentPending();
+               }
+           }
+
+           appointmentTabs.forEach(t => {
+               t.addEventListener('click', (e) => {
+                   e.preventDefault();
+                   setAppointmentView(t.getAttribute('data-view'));
+               });
+           });
+
+           if (appointmentPendingPrev) {
+               appointmentPendingPrev.addEventListener('click', function() {
+                   if (appointmentPendingPrev.style.cursor === 'not-allowed') return;
+                   if (appointmentPendingPage > 1) {
+                       appointmentPendingPage--;
+                       renderAppointmentPending();
+                   }
+               });
+           }
+
+           if (appointmentPendingNext) {
+               appointmentPendingNext.addEventListener('click', function() {
+                   if (appointmentPendingNext.style.cursor === 'not-allowed') return;
+                   appointmentPendingPage++;
+                   renderAppointmentPending();
+               });
+           }
+
+           // Scheduled Day/Week toggle
+           const appointmentDayToggle = document.getElementById('appointmentDayToggle');
+           const appointmentWeekToggle = document.getElementById('appointmentWeekToggle');
+           const appointmentDayView = document.getElementById('appointmentDayView');
+           const appointmentWeekView = document.getElementById('appointmentWeekView');
+
+           function setScheduledView(view) {
+               if (appointmentDayToggle && appointmentWeekToggle) {
+                   const isDay = view === 'day';
+                   appointmentDayToggle.style.background = isDay ? '#e8f5e8' : '#f8f9fa';
+                   appointmentDayToggle.style.border = isDay ? '1px solid #28a745' : '1px solid #dee2e6';
+                   appointmentDayToggle.style.color = isDay ? '#28a745' : '#333';
+
+                   appointmentWeekToggle.style.background = !isDay ? '#e8f5e8' : '#f8f9fa';
+                   appointmentWeekToggle.style.border = !isDay ? '1px solid #28a745' : '1px solid #dee2e6';
+                   appointmentWeekToggle.style.color = !isDay ? '#28a745' : '#333';
+               }
+
+               if (appointmentDayView) appointmentDayView.style.display = view === 'day' ? '' : 'none';
+               if (appointmentWeekView) appointmentWeekView.style.display = view === 'week' ? '' : 'none';
+           }
+
+           if (appointmentDayToggle) {
+               appointmentDayToggle.addEventListener('click', function(e) {
+                   e.preventDefault();
+                   setScheduledView('day');
+               });
+           }
+
+           if (appointmentWeekToggle) {
+               appointmentWeekToggle.addEventListener('click', function(e) {
+                   e.preventDefault();
+                   setScheduledView('week');
+               });
+           }
+
+           setScheduledView('day');
+
+           setAppointmentView('pending');
+       });
+
+
+
+       function navigateToSection(sectionKey) {
+           const sidebarItems = document.querySelectorAll('.sidebar-item[data-section]');
+           const sections = document.querySelectorAll('.content-section');
+           const targetItem = document.querySelector(`.sidebar-item[data-section="${sectionKey}"]`);
+
+           if (!targetItem) {
+               return;
+           }
+
+           sidebarItems.forEach(si => si.classList.remove('active'));
+           targetItem.classList.add('active');
+
+           sections.forEach(section => {
+               if (section.id === `${sectionKey}-section`) {
+                   section.classList.add('active');
+               } else {
+                   section.classList.remove('active');
+               }
+           });
+
+           const sidebar = document.getElementById('sidebar');
+           const sidebarOverlay = document.getElementById('sidebarOverlay');
+           const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+
+           if (window.innerWidth <= 768) {
+               if (sidebar) sidebar.classList.remove('active');
+               if (sidebarOverlay) sidebarOverlay.classList.remove('active');
+               document.body.style.overflow = '';
+               if (mobileMenuToggle) mobileMenuToggle.style.display = 'block';
+           }
+       }
+
+       // Schedule Modal Functions
+       function openScheduleModal() {
+           const modal = document.getElementById('scheduleModal');
+           if (modal) {
+               modal.style.display = 'flex';
+               document.body.style.overflow = 'hidden';
+           }
+       }
+
+       function closeScheduleModal() {
+           const modal = document.getElementById('scheduleModal');
+           if (modal) {
+               modal.style.display = 'none';
+               document.body.style.overflow = '';
+           }
+       }
+
+       function saveSchedule() {
+           // Here you would save the schedule data
+           console.log('Schedule saved');
+           closeScheduleModal();
+       }
+
+       // Close modal when clicking outside
+       window.addEventListener('click', function(e) {
+           const modal = document.getElementById('scheduleModal');
+           if (modal && e.target === modal) {
+               closeScheduleModal();
+           }
+       });
+
+       // Filter Tabs Functionality
+       const filterTabs = document.querySelectorAll('#pending-section .filter-tab');
+       const tableRows = document.querySelectorAll('#pending-section tbody tr');
+
+       // Pagination Functionality (Medical Consultation table)
+       let currentPage = 1;
+       const itemsPerPage = 7;
+       let currentFilterType = 'Pending';
+
+       const consultationSection = document.getElementById('pending-section');
+       const prevButton = consultationSection ? consultationSection.querySelector('.table-footer button:first-child') : null;
+       const nextButton = consultationSection ? consultationSection.querySelector('.table-footer button:last-child') : null;
+       const showingStrong = consultationSection ? consultationSection.querySelector('.table-footer span strong:first-child') : null;
+       const totalStrong = consultationSection ? consultationSection.querySelector('.table-footer span strong:last-child') : null;
+
+       function renderConsultationTable() {
+           const filteredRows = Array.from(tableRows).filter(row => {
+               const statusCell = row.querySelector('.status-badge');
+               if (!statusCell) return false;
+               const status = statusCell.textContent.trim();
+               return currentFilterType === 'Pending' ? status === 'Pending' : status === 'Confirmed';
+           });
+
+           const totalItems = filteredRows.length;
+           const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
+
+           if (currentPage > totalPages) {
+               currentPage = totalPages;
+           }
+           if (currentPage < 1) {
+               currentPage = 1;
+           }
+
+           const startIndex = (currentPage - 1) * itemsPerPage;
+           const endIndex = startIndex + itemsPerPage;
+
+           tableRows.forEach(row => {
+               row.style.display = 'none';
+           });
+
+           filteredRows.forEach((row, idx) => {
+               const confirmButton = row.querySelector('button:last-child');
+               if (confirmButton) {
+                   confirmButton.style.display = currentFilterType === 'Pending' ? '' : 'none';
+               }
+
+               if (idx >= startIndex && idx < endIndex) {
+                   row.style.display = '';
+               }
+           });
+
+           if (showingStrong) {
+               showingStrong.textContent = totalItems === 0 ? '0' : String(Math.min(currentPage * itemsPerPage, totalItems));
+           }
+           if (totalStrong) {
+               totalStrong.textContent = String(totalItems);
+           }
+
+           if (prevButton) {
+               prevButton.style.opacity = currentPage === 1 ? '0.5' : '1';
+               prevButton.style.cursor = currentPage === 1 ? 'not-allowed' : 'pointer';
+           }
+           if (nextButton) {
+               nextButton.style.opacity = currentPage === totalPages ? '0.5' : '1';
+               nextButton.style.cursor = currentPage === totalPages ? 'not-allowed' : 'pointer';
+           }
+
+           updateDashboardOverviewCounts();
+       }
+
+       function applyFilter(filterType) {
+           currentFilterType = filterType;
+           currentPage = 1;
+           // Update active tab styling
+           filterTabs.forEach(t => {
+               t.style.borderBottom = '2px solid transparent';
+               t.style.color = '#666';
+               t.style.fontWeight = '500';
+           });
+           
+           // Find and activate the correct tab
+           filterTabs.forEach(tab => {
+               const tabFilter = tab.getAttribute('data-filter') || tab.textContent.trim();
+               if (tabFilter === filterType) {
+                   tab.style.borderBottom = '2px solid #3b82f6';
+                   tab.style.color = '#3b82f6';
+                   tab.style.fontWeight = '600';
+               }
+           });
+
+           renderConsultationTable();
+       }
+
+       // Add click listeners to tabs and confirm buttons
+       filterTabs.forEach(tab => {
+           tab.addEventListener('click', function() {
+               const filterType = this.getAttribute('data-filter') || this.textContent.trim();
+               applyFilter(filterType);
+           });
+       });
+
+       // Add click listeners to Confirm buttons
+       document.addEventListener('click', function(e) {
+           if (e.target.textContent.trim() === 'Confirm') {
+               const row = e.target.closest('tr');
+               const studentName = row.querySelector('td:first-child .student-avatar + div div:first-child').textContent.trim();
+               const studentId = row.querySelector('td:first-child .student-avatar + div div:last-child').textContent.replace('Student ID: ', '').trim();
+               const date = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+               
+               openTreatmentModal(studentName, studentId, date);
+           }
+       });
+
+       // Apply default filter on page load
+       applyFilter('Pending');
+
+       updateDashboardOverviewCounts();
+
+       // Treatment Modal Functions
+       function openTreatmentModal(studentName, studentId, date) {
+           const modal = document.getElementById('treatmentModal');
+           document.getElementById('treatmentStudentName').textContent = studentName;
+           document.getElementById('treatmentStudentId').textContent = studentId;
+           document.getElementById('treatmentDate').textContent = date;
+           modal.style.display = 'block';
+       }
+
+       function closeTreatmentModal() {
+           const modal = document.getElementById('treatmentModal');
+           modal.style.display = 'none';
+       }
+
+       function saveTreatmentRecord() {
+           const management = document.getElementById('treatmentManagement').value;
+           const medicine = document.getElementById('treatmentMedicine').value;
+           
+           // Here you would save the treatment record
+           console.log('Treatment Record Saved:', {
+               management: management,
+               medicine: medicine,
+               studentName: document.getElementById('treatmentStudentName').textContent,
+               studentId: document.getElementById('treatmentStudentId').textContent,
+               date: document.getElementById('treatmentDate').textContent
+           });
+           
+           closeTreatmentModal();
+       }
+
+       if (prevButton) {
+           prevButton.addEventListener('click', function() {
+               if (prevButton.style.cursor === 'not-allowed') return;
+               if (currentPage > 1) {
+                   currentPage--;
+                   renderConsultationTable();
+               }
+           });
+       }
+
+       if (nextButton) {
+           nextButton.addEventListener('click', function() {
+               if (nextButton.style.cursor === 'not-allowed') return;
+               currentPage++;
+               renderConsultationTable();
+           });
+       }
+
+       renderConsultationTable();
+   </script>
+
+</body>
+
+</html>
